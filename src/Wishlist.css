@@ -1,0 +1,124 @@
+.wishlist-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.wishlist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.wishlist-selector {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+}
+
+.merge-button {
+  background-color: #10b981;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.merge-button:hover:not(:disabled) {
+  background-color: #059669;
+}
+
+.merge-button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.merge-button:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+.wishlist-tab {
+  padding: 12px 24px;
+  border: 2px solid #e0e0e0;
+  background: white;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wishlist-tab:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.wishlist-tab.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.wishlist {
+  width: 100%;
+}
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .wishlist-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wishlist-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .wishlist-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wishlist-selector {
+    flex-direction: column;
+  }
+
+  .wishlist-tab {
+    width: 100%;
+  }
+
+  .merge-button {
+    width: 100%;
+  }
+}
+
+.empty-wishlist {
+  text-align: center;
+  padding: 64px 32px;
+  background: white;
+  border-radius: 8px;
+  border: 2px dashed #e0e0e0;
+}
+
+.empty-wishlist p {
+  font-size: 18px;
+  color: #999;
+  margin: 0;
+}
